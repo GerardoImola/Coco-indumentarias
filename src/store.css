@@ -24,6 +24,28 @@
   flex: 1;
 }
 
+/* Botón flotante global (debajo del carrito y del toast; oculto cuando el modal de producto está abierto). */
+.whatsapp-fab {
+  position: fixed;
+  bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+  right: max(1.25rem, env(safe-area-inset-right, 0px));
+  z-index: 1090;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 999px;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+  text-decoration: none;
+}
+
+.whatsapp-fab:hover {
+  filter: brightness(1.05);
+}
+
 /* —— Announcement —— */
 .announcement-bar {
   background: var(--color-ink);
@@ -1380,26 +1402,6 @@
 
 .gift-cards__card-btn:hover {
   background: #000;
-}
-
-.gift-cards__wa {
-  position: fixed;
-  bottom: 1.25rem;
-  right: 1.25rem;
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: 999px;
-  background: #25d366;
-  color: #fff;
-  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
-}
-
-.gift-cards__wa:hover {
-  filter: brightness(1.05);
 }
 
 /* —— Nuestra historia —— */

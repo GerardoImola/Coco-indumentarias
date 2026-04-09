@@ -11,6 +11,7 @@ import { CartDrawer } from './components/CartDrawer'
 import { CheckoutView } from './components/CheckoutView'
 import { StoreFooter } from './components/StoreFooter'
 import { StoreHeader } from './components/StoreHeader'
+import { WhatsAppFab } from './components/WhatsAppFab'
 import { scrollToNovedades } from './utils/catalogNav'
 import './store.css'
 
@@ -194,6 +195,7 @@ function App() {
         onStartCheckout={startCheckout}
       />
       <CartAddToast payload={cartAddToast} onDismiss={dismissCartToast} />
+      {!selectedProduct && <WhatsAppFab />}
     </div>
   )
 }

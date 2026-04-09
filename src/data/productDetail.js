@@ -1,8 +1,8 @@
 /** Umbral envío gratis (ARS) — alinear con AnnouncementBar si cambia */
 export const FREE_SHIPPING_MIN = 400000
 
-/** Número sin + ni espacios, ej. 5491123456789. Cambiá por el de Coco. */
-export const WHATSAPP_PHONE = '5490000000000'
+/** Número sin + ni espacios (wa.me). Ej. +54 9 3463 40-3199 → 5493463403199. */
+export const WHATSAPP_PHONE = '5493463403199'
 
 /**
  * Completa datos para la vista detalle / modal.

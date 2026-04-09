@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
+import { bankTransferDetails } from '../data/bankTransfer'
 import { WHATSAPP_PHONE } from '../data/productDetail'
 
 const moneyDec = new Intl.NumberFormat('es-AR', {
@@ -48,6 +49,7 @@ export function CheckoutView({ lines, onExit, onExitAfterSuccess }) {
   const [couponOpen, setCouponOpen] = useState(false)
   const [couponInput, setCouponInput] = useState('')
   const [couponApplied, setCouponApplied] = useState(null)
+  const [couponError, setCouponError] = useState(null)
 
   const [payMethod, setPayMethod] = useState('card')
   const [cardNumber, setCardNumber] = useState('')
@@ -67,10 +69,17 @@ export function CheckoutView({ lines, onExit, onExitAfterSuccess }) {
 
   const applyCoupon = () => {
     const c = couponInput.trim().toUpperCase()
+    if (!c) {
+      setCouponError('Ingresá un código.')
+      return
+    }
     if (c === 'COCO10' || c === 'DEMO') {
       setCouponApplied({ code: c, discountPercent: 10 })
+      setCouponError(null)
       setCouponOpen(false)
+      return
     }
+    setCouponError('El cupón no es válido.')
   }
 
   const handleDeliveryContinue = (e) => {
@@ -345,10 +354,31 @@ export function CheckoutView({ lines, onExit, onExitAfterSuccess }) {
                       </div>
                     ) : (
                       <div className="checkout__transfer-box">
-                        <p className="checkout__transfer-text">
-                          Te mostraremos los datos bancarios al confirmar. Por ahora, completá el pedido y coordinamos el
-                          pago por WhatsApp o e-mail.
+                        <p className="checkout__transfer-intro">
+                          Transferí el importe del pedido a la siguiente cuenta y envianos el comprobante por WhatsApp.
                         </p>
+                        <dl className="checkout__transfer-details">
+                          <div className="checkout__transfer-row">
+                            <dt>{bankTransferDetails.recipientLabel}</dt>
+                            <dd>{bankTransferDetails.recipientName}</dd>
+                          </div>
+                          <div className="checkout__transfer-row">
+                            <dt>CUIT</dt>
+                            <dd>{bankTransferDetails.cuit}</dd>
+                          </div>
+                          <div className="checkout__transfer-row">
+                            <dt>CBU</dt>
+                            <dd>
+                              <span className="checkout__transfer-cbu">{bankTransferDetails.cbu}</span>
+                            </dd>
+                          </div>
+                          <div className="checkout__transfer-row">
+                            <dt>{bankTransferDetails.accountLabel}</dt>
+                            <dd>
+                              <strong>{bankTransferDetails.bankName}</strong>
+                            </dd>
+                          </div>
+                        </dl>
                       </div>
                     )}
                   </fieldset>
@@ -397,19 +427,38 @@ export function CheckoutView({ lines, onExit, onExitAfterSuccess }) {
               {phase !== 'success' && (
                 <div className="checkout__coupon">
                   {couponOpen ? (
-                    <div className="checkout__coupon-form">
-                      <input
-                        className="checkout__input"
-                        placeholder="Código (probar: COCO10)"
-                        value={couponInput}
-                        onChange={(e) => setCouponInput(e.target.value)}
-                      />
-                      <button type="button" className="checkout__btn-secondary" onClick={applyCoupon}>
-                        Aplicar
-                      </button>
+                    <div className="checkout__coupon-fields">
+                      <div className="checkout__coupon-form">
+                        <input
+                          className="checkout__input"
+                          placeholder="Código"
+                          value={couponInput}
+                          onChange={(e) => {
+                            setCouponInput(e.target.value)
+                            setCouponError(null)
+                          }}
+                          aria-invalid={Boolean(couponError)}
+                          aria-describedby={couponError ? 'checkout-coupon-error' : undefined}
+                        />
+                        <button type="button" className="checkout__btn-secondary" onClick={applyCoupon}>
+                          Aplicar
+                        </button>
+                      </div>
+                      {couponError && (
+                        <p id="checkout-coupon-error" className="checkout__coupon-error" role="alert">
+                          {couponError}
+                        </p>
+                      )}
                     </div>
                   ) : (
-                    <button type="button" className="checkout__coupon-link" onClick={() => setCouponOpen(true)}>
+                    <button
+                      type="button"
+                      className="checkout__coupon-link"
+                      onClick={() => {
+                        setCouponOpen(true)
+                        setCouponError(null)
+                      }}
+                    >
                       Agregar cupón de descuento
                     </button>
                   )}

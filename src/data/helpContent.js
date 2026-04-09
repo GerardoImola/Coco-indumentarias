@@ -1,3 +1,5 @@
+import { bankTransferHelpAnswer } from './bankTransfer'
+
 /** Secciones de la página Ayuda (centro de ayuda tipo FAQ). */
 export const helpSections = [
   {
@@ -32,7 +34,12 @@ export const helpSections = [
         id: 'p1',
         question: '¿Cuáles son los métodos de pago?',
         answer:
-          'Aceptamos los medios habilitados en el checkout (tarjetas, transferencia u otros que indiquemos en el sitio). También podés consultar por WhatsApp si preferís coordinar el pago de otra forma.',
+          'En el checkout podés elegir tarjeta de crédito o débito (demo) o transferencia bancaria. También podés coordinar el pago por WhatsApp.',
+      },
+      {
+        id: 'p2',
+        question: '¿Cuáles son los datos para transferencia bancaria?',
+        answer: bankTransferHelpAnswer,
       },
     ],
   },

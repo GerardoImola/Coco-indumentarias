@@ -1,0 +1,37 @@
+:root {
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --color-bg: #faf8f4;
+  --color-surface: #ffffff;
+  --color-text: #2d2a26;
+  --color-muted: #6b6560;
+  --color-ink: #1c1917;
+  --color-cream: #faf8f4;
+  --color-border: #e8e4dd;
+  --color-border-strong: #cfc8be;
+  --color-accent: #6b5344;
+  --max-width: 1280px;
+
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
